@@ -1,0 +1,23 @@
+# Starter Maestro smoke flow for Ripple (com.ripple.player)
+# Run on a USB-connected Android phone (no emulator needed):
+#   maestro test maestro/ripple-smoke.yaml
+appId: com.ripple.player
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: ".*"
+    timeout: 15000
+- takeScreenshot: ripple_01_launch
+# Dismiss/allow media permission prompt if shown on first launch
+- tapOn:
+    text: "Allow"
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: ripple_02_home
+# Scroll down on the main screen to verify list stability
+- scroll
+- takeScreenshot: ripple_03_scrolled
+# Navigate back to test system back handling
+- back
+- takeScreenshot: ripple_04_after_back
